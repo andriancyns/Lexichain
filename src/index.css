@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --canvas-bg: #F3F5F7;
+    --surface-card: #FFFFFF;
+    --surface-recessed: #E7ECF1;
+    --ink-primary: #141B24;
+    --ink-secondary: #475569;
+    --ink-muted: #64748B;
+    --border-hairline: #D4DCE5;
+
+    --accent-cobalt: #1B4D89;
+    --accent-cobalt-hover: #153D6E;
+    --state-viridian: #157A54;
+    --state-viridian-bg: #E8F5EF;
+    --state-ochre: #B56E11;
+    --state-ochre-bg: #FDF4E3;
+    --state-crimson: #BE3144;
+    --state-crimson-bg: #FCEBEE;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--canvas-bg);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile letterpress board surface */
+.letterpress-paper {
+  background-color: #F3F5F7;
+  background-image: radial-gradient(#C8D3DF 0.75px, transparent 0.75px);
+  background-size: 20px 20px;
+}
+
+/* Tactile ceramic / letterpress tile elevation */
+.tile-card-shadow {
+  box-shadow:
+    0 3px 0 0 #CBD5E1,
+    0 6px 14px -4px rgba(20, 27, 36, 0.08);
+}
+
+.tile-card-shadow:hover:not(:disabled) {
+  box-shadow:
+    0 4px 0 0 #B8C5D4,
+    0 10px 18px -6px rgba(20, 27, 36, 0.12);
+}
+
+.tile-card-shadow:active:not(:disabled) {
+  box-shadow:
+    0 1px 0 0 #CBD5E1,
+    0 2px 6px -2px rgba(20, 27, 36, 0.1);
+}
+
+.tile-locked-shadow {
+  box-shadow:
+    0 3px 0 0 #0F5C3F,
+    0 6px 14px -4px rgba(21, 122, 84, 0.22);
+}
+
+.tile-misplaced-shadow {
+  box-shadow:
+    0 3px 0 0 #94580B,
+    0 6px 14px -4px rgba(181, 110, 17, 0.2);
+}
+
+.tile-selected-shadow {
+  box-shadow:
+    0 3px 0 0 #153D6E,
+    0 0 0 2px #1B4D89,
+    0 8px 18px -4px rgba(27, 77, 137, 0.24);
+}
+
+/* Compositor-only crisp card animations (transform & opacity only) */
+@keyframes cardDealIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardPlaceSnap {
+  0% {
+    opacity: 0.7;
+    transform: translateY(-6px) scale(1.03);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(1px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardFlipReveal {
+  0% {
+    transform: perspective(600px) rotateX(0deg) scale(1);
+  }
+  45% {
+    transform: perspective(600px) rotateX(-82deg) scale(0.97);
+  }
+  100% {
+    transform: perspective(600px) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes cardShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  45% {
+    transform: translateX(5px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+  88% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes lockPulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes modalEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.anim-deal {
+  animation: cardDealIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-place {
+  animation: cardPlaceSnap 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-flip {
+  animation: cardFlipReveal 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-style: preserve-3d;
+}
+
+.anim-shake {
+  animation: cardShake 260ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.anim-lock {
+  animation: lockPulse 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-modal {
+  animation: modalEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-deal,
+  .anim-place,
+  .anim-flip,
+  .anim-shake,
+  .anim-lock,
+  .anim-modal {
+    animation: none !important;
+    transition: none !important;
+  }
+}
